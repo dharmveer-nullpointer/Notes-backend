@@ -1,0 +1,27 @@
+Compression sabse useful hoti hai:
+- JSON
+- HTML
+- CSS
+- JavaScript
+- Text files
+- SVG
+Already compressed formats jaise JPEG, MP4 aur ZIP par often limited benefit milta hai.
+
+Compression CPU consume karti hai. Aur agar API 26 MB JSON return kar rahi hai, toh pagination aur field selection bhi consider karni chahiye.
+
+Bilkul sahi. Text-based formats mein repetitive patterns bahut zyada hote hain, isliye Gzip ya Brotli compression unhe 70–90% tak chota kar sakti hai.
+Aapke points ke saath kuch practical optimization tips:
+
+1. Compression (Gzip vs. Brotli)
+
+• Brotli: Static assets (HTML, CSS, JS, SVG) ke liye best hai kyunki yeh Gzip se 15–20% behtar compression deta hai.
+• Gzip: Dynamic API responses (JSON) ke liye fast aur balanced hai, kyunki iska CPU overhead Brotli ke high levels se kam hota hai.
+• Skip Media: JPEG, MP4, WebP, aur ZIP pehle se compressed hote hain—inhe dobara compress karne se sirf CPU waste hota hai aur file size kabhi-kabhi badh bhi sakta hai.
+
+2. 26 MB JSON API ko Kaise Optimize Karein?
+
+Sirf compression se network transfer fast hoga, lekin client (browser/app) ko 26 MB JSON parse karne mein abhi bhi time aur RAM lagegi. Iske liye:
+• Pagination: Ek saath saara data bhejne ke bajay chunks (e.g., 50 ya 100 items per page) mein bhejein. Cursor-based pagination bade datasets ke liye offset se fast hoti hai.
+• Field Selection (Sparse Fieldsets): Client ko sirf wahi fields bhejein jo UI mein dikhani hain (jaise ?fields=id,title,rating), poora database object nahi.
+• Filtering & Caching: Query parameters se unnecessary records filter karein, aur repeat requests ke liye HTTP caching (ETag ya Cache-Control) use karein.
+Kya aap kisi specific backend framework (Node.js, Spring Boot, Python, etc.) ya web server (Nginx) par compression aur pagination implement kar rahe hain?
