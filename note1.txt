@@ -1,0 +1,33 @@
+💡 My tip — Real-world payment example
+Suppose tum ₹1,000 ka payment initiate karte ho.
+1. Server payment successfully process kar deta hai.
+2. Network disconnect ho jata hai.
+3. Client ko response receive nahi hota.
+4. Client request retry karta hai.
+Duplicate payment ka risk hai.
+
+Is problem ko handle karne ke liye idempotency keys use ki ja sakti hain.
+POST /payments
+Idempotency-Key: payment-unique-123
+
+Server key aur operation result ko reliably store karke matching retry par previous result return kar sakta hai.
+
+Ye system design interviews ke liye important concept hai.
+
+Aapne jo flow bataya hai, uske peeche server-side par Idempotency kaise kaam karti hai, uske key steps aur edge cases niche diye gaye hain:
+
+1. Flow Kaise Kaam Karta Hai (Step-by-Step)
+
+• First Request (Idempotency-Key: payment-unique-123): Server check karta hai ki kya ye key database ya cache (jaise Redis) mein pehle se exist karti hai. Nahi milti, toh server payment process karta hai aur is key ke against final response (Status 200 OK + Transaction ID) save kar leta hai.
+• Network Failure & Retry: Client ko response nahi mila, toh woh same Idempotency-Key ke saath dobara POST /payments request bhejta hai.
+• Duplicate Prevention: Server is baar key ko database mein dhoondh leta hai. Payment dobara deduct karne ke bajaye, server seedha pehle save kiya hua response return kar deta hai.
+
+2. Kuch Zaroori Edge Cases (Jo Real-World Systems Handle Karte Hain)
+
+• Concurrent Requests (Race Condition): Agar client ne response ka wait kiye bina 1 second ke andar do baar button daba diya, toh dono requests ek saath server par pahunch sakti hain. Isse bachne ke liye server key ko Lock (IN_PROGRESS status) kar deta hai jab tak pehli request complete nahi ho jati.
+• Payload Validation: Agar client same Idempotency-Key bhejta hai, lekin is baar amount ₹1,000 ki jagah ₹2,000 kar deta hai, toh server ko request reject (422 Unprocessable Entity ya 400 Bad Request) karni chahiye.
+• Key Expiration (TTL): Idempotency keys ko hamesha ke liye store nahi rakha jata. Aksar 24 se 48 ghante baad inhe delete kar diya jata hai taaki database par load na pade.
+• Client-Side Generation: Ye key hamesha client (app ya browser) generate karta hai (aksar UUID v4 format mein), server nahi.
+Kya aap iska backend implementation (jaise Node.js/Express ya Spring Boot mein code) dekhna chahenge, ya kisi specific edge case par discuss karna chahte hain?
+
+
