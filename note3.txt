@@ -1,0 +1,20 @@
+Instagram aur baaki social media apps (jaise WhatsApp, Facebook) mein aap hamesha logged-in rehte hain kyunki wahan Refresh Tokens aur Sliding Expiration ka concept use hota hai—jiska zikr aapke notes ke 2nd point ("Valid renewal mechanism se session renew ho sakta hai") mein kiya gaya hai.
+Behind the scenes yeh kaise kaam karta hai, iske 3 main reasons hain:
+
+1. Access Token vs. Refresh Token (Dual-Token System)
+
+Instagram sirf ek session ID par nahi chalta, balki do tokens use karta hai:
+• Access Token (Short-lived): Yeh bilkul aapke example (expiresIn: "15 minutes") jaisa hota hai. Jab aap reels scroll karte hain ya like karte hain, toh yeh token use hota hai.
+• Refresh Token (Long-lived): Jab aap pehli baar password daal kar login karte hain, toh app aapke phone ki secure storage mein ek Refresh Token save kar leta hai. Iski validity mahino ya saalon ki hoti hai.
+Process: Jaise hi 15 minute baad aapka Access Token expire hota hai, Instagram app background mein chupchap Refresh Token server ko bhejta hai aur ek naya Access Token le aata hai. Aapko pata bhi nahi chalta aur aap logged-in rehte hain.
+
+2. Sliding Expiration (Activity-Based Renewal)
+
+Social media apps mein Sliding Expiration hota hai. Agar aap roz Instagram open karte hain, toh server aapke session ki expiry date aage badhata rehta hai (e.g., aaj se agle 90 din tak valid). Agar aap 3-4 mahine tak app bilkul open na karein, toh session expire ho jayega aur aapko dobara login karna padega.
+
+3. Security vs. User Experience (UX) Trade-off
+
+• Banking Apps: Yahan security sabse zyada zaroori hai, isliye wahan Refresh Token nahi hota. 5-10 minute inactive rehne par session expire hota hai aur aapko dobara login karna padta hai.
+• Instagram/YouTube: Yahan User Experience (UX) zaroori hai. Agar Instagram har 15 minute mein password maangne lage, toh log app use karna chhod denge.
+Jab aap khud "Logout" dabate hain: Tab Instagram app aapke phone se us Refresh Token ko delete kar deta hai aur server ko bhi bol deta hai ki is token ko block kar de. Isliye dubara password daalna padta hai.
+Kya aap Access Token aur Refresh Token ke architecture ko code (jaise Node.js/JWT) ke through samajhna chahenge, ya apne notes mein add karne ke liye iska short summary chahiye?
