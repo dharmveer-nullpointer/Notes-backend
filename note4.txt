@@ -1,0 +1,13 @@
+
+Ek site par itni saari cookies kyun hoti hain?
+
+• Authentication (Login): User ko logged-in rakhne ke liye (jaise session_id ya refresh_token).
+• Security: CSRF attacks se bachane ke liye alag token cookies hoti hain.
+• User Preferences: Aapka theme (dark/light mode), language, ya timezone yaad rakhne ke liye.
+• Analytics & Tracking: Yeh dekhne ke liye ki aap site par kaunse pages dekh rahe hain (jaise Google Analytics ya GitHub ka _octo).
+• Third-Party Services: Agar site par koi payment gateway, chat widget, ya video player laga hai, toh woh bhi apni alag cookies set karte hain.
+
+Limits kya hoti hain?
+
+• Size Limit: Ek single cookie mein maximum 4 KB (lagbhag 4096 characters) tak ka hi data aa sakta hai.
+• Count Limit: Modern browsers (jaise Chrome, Firefox) ek domain ke liye lagbhag 150 se 180 cookies tak allow karte hain. Agar isse zyada banti hain, toh purani cookies delete hone lagti hain.
