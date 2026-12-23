@@ -1,0 +1,29 @@
+
+1. Cookies Kya Hain aur Kaise Kaam Karti Hain?
+
+• Definition: Cookies chhoti plain-text files (key=value pairs) hoti hain jo websites aapke browser mein save karti hain (jaise theme, timezone, ya login session).
+• Multiple Cookies: Ek single website par 10 se 50+ tak cookies ho sakti hain (har cookie ka alag kaam hota hai—login, security, preferences, analytics). Browser ek domain par ~150–180 cookies aur har cookie mein max 4 KB data allow karta hai.
+• document.cookie & HttpOnly: Browser console mein document.cookie likhne par sirf non-sensitive cookies dikhti hain. Sensitive login cookies par HttpOnly flag laga hota hai taaki JavaScript (ya XSS attack) unhe read na kar sake.
+
+2. Storage Location (Kahan aur Kaise Save Hota Hai?)
+
+• Local Hard Drive / SSD: Browser (Chrome/Firefox) ka apna koi cloud storage nahi hota; woh aapke hi PC ki hard drive par ek user profile folder banakar data save karta hai.
+• SQLite Database: Cookies aapke PC mein ek encrypted SQLite database file (jaise Chrome mein User Data\Default\Network\Cookies) mein save hoti hain.
+• Cookies vs localStorage vs sessionStorage:
+	• Cookies: Har HTTP request ke saath server ko automatically bheji jaati hain; HttpOnly security milti hai; max size ~4 KB.
+	• localStorage: Permanent disk storage (~5–10 MB); server ko auto-send nahi hota; tab/browser band karne par bhi rehta hai.
+	• sessionStorage: Mainly RAM mein rehta hai (~5 MB); browser tab band hote hi delete ho jaata hai.
+
+3. Site Permissions vs Cookies
+
+• Permissions Cookies Ki Nahi Hotin: Chrome settings (chrome://settings/content/all) mein dikhne wali permissions (Camera, Mic, Location, JavaScript, Pop-ups) poori website (domain) ke liye hoti hain, na ki cookies ke liye.
+• Same-Origin Policy: Cookies sirf plain text hoti hain—unke paas camera, mic, ya PC files access karne ki koi power nahi hoti, aur ek website doosri website ki cookie nahi padh sakti.
+
+4. Unknown Sites aur Privacy Risks
+
+• Anjaan Sites Kahan Se Aati Hain? Yeh Third-Party Cookies aur embedded content (ads, tracking scripts, embedded YouTube videos, CDNs) ki wajah se dikhti hain jo aapki visited websites ke background mein load hoti hain.
+• Risk Kya Hai?
+	• No Virus/Hack Risk: In cookies se PC hack nahi hota aur na hi passwords chori hote hain.
+	• Privacy & Tracking Risk: Ad networks aapki browsing habits track karke aapki profile banate hain aur targeted ads dikhate hain.
+• Safety Tip: Chrome settings (chrome://settings/cookies) mein "Block third-party cookies" on rakhein aur zaroorat padne par Incognito mode use karein.
+Kya aap in notes ko Markdown (.md) ya PDF file ke form mein export karna chahte hain, ya kisi aur web security topic par notes add karna chahte hain?
